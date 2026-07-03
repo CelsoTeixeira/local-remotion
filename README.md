@@ -1,54 +1,38 @@
-# Remotion video
+# Local Remotion Motion Lab
 
-<p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
-</p>
+This is a tiny Remotion project for learning how programmatic video works.
 
-Welcome to your Remotion project!
-
-## Commands
-
-**Install Dependencies**
+## Run it
 
 ```console
-npm i
-```
-
-**Start Preview**
-
-```console
+npm install
 npm run dev
 ```
 
-**Render video**
+Remotion Studio opens a local preview where you can scrub the timeline, inspect frames, and render the video.
+
+## Render it
 
 ```console
-npx remotion render
+npm run render
 ```
 
-**Upgrade Remotion**
+That writes the `MotionLab` composition to `out/motion-lab.mp4`.
 
-```console
-npx remotion upgrade
-```
+## Where to look
 
-## Docs
+- `src/Root.tsx` registers the renderable video composition.
+- `src/Composition.tsx` contains the video scene and animation logic.
+- `remotion.config.ts` contains project-level render/config settings.
 
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
+## The Remotion mental model
 
-## Help
+Remotion turns a React component into a video by rendering it for every frame.
 
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
+- `useCurrentFrame()` gives the current frame number.
+- `useVideoConfig()` gives metadata like FPS, width, height, and duration.
+- `interpolate()` maps frame ranges to visual values like opacity, position, and progress.
+- `spring()` creates physical-feeling motion.
+- `Sequence` offsets a child section on the timeline.
 
-## Issues
-
-Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
-
-## License
-
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+In other words, motion is just deterministic React output over time. If frame 42 always produces the same JSX and styles, Remotion can preview it, seek to it, and render it.

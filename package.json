@@ -1,7 +1,7 @@
 {
-  "name": "remotion-template-local",
+  "name": "local-remotion",
   "version": "1.0.0",
-  "description": "My Remotion video",
+  "description": "Local Remotion motion lab",
   "repository": {},
   "license": "UNLICENSED",
   "private": true,
@@ -24,6 +24,7 @@
   "scripts": {
     "dev": "remotion studio",
     "build": "remotion bundle",
+    "render": "remotion render MotionLab out/motion-lab.mp4",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc"
   },
